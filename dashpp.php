@@ -1,0 +1,236 @@
+ <div class="row">
+                                    <!-- col -->
+                                    <div class="col-md-12">
+                                        <!-- tile -->
+                                        <section class="tile">
+            
+                                            <!-- tile header -->
+                                            <div class="tile-header dvd dvd-btm">
+                                                <h1 class="custom-font"><strong>Pending </strong>Approval</h1>
+                                             
+                                            </div>
+                                            <!-- /tile header -->
+            
+                                            <!-- tile body -->
+                                            <div class="tile-body table-custom">
+            
+                                                <div class="table-responsive">
+                                                    <table class="table table-custom" id="project-progress">
+                                                        <thead>
+                                                        <tr>
+                                                           <th>Sno</th>
+                                                            <th>Date</th> <th>Indent No</th>
+                                                            <th>Site</th>
+                                                            <th>Notes</th>
+                                                            <th >Status</th>
+                                                            <th align="center">Raised By</th>
+                                                            <th align="center">PM/PD Approval</th>
+                                                            <th align="center">Tender Approval</th>
+                                                            <th align="center">Purchase Approval</th>
+                                                            <th align="center">MD Approval</th>
+                                							<th align="center">Options</th>	
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                             <?php  $sno="1";
+                                   
+$querys=mysqli_query($con,"SELECT * FROM purchase where pm_approval=0 ORDER BY id DESC");
+WHILE($rows=mysqli_fetch_array($querys)){
+$id=$rows['id'];
+$dated=$rows['dated']; 
+$site=$rows['site'];
+$purchase_no=$rows['purchase_no']; 
+$notes=$rows['notes']; 
+$status=$rows['status']; 
+$created_by=$rows['created_by'];
+$created_at=$rows['created_at']; 
+$pm_approval=$rows['pm_approval']; 
+$pm_approved_by=$rows['pm_approved_by']; 
+$pm_approved_on=$rows['pm_approved_on']; 
+$tender_approval=$rows['tender_approval']; 
+$tender_approved_by=$rows['tender_approved_by']; 
+$tender_approved_on=$rows['tender_approved_on']; 
+$purchase_approval=$rows['purchase_approval']; 
+$purchase_approved_by=$rows['purchase_approved_by']; 
+$purchase_approved_on=$rows['purchase_approved_on'];
+$md_approval=$rows['md_approval'];
+$md_approved_by=$rows['md_approved_by'];
+$md_approved_on=$rows['md_approved_on'];
+$notes= (strlen($notes) > 10) ? substr($notes,0,10).'...' :$notes;
+?>					
+<tr>
+<td><?php echo $sno;$sno=$sno+1;?></td>
+<td><?php echo display_date($dated);?></td>
+<td><?php echo $purchase_no;?></td>
+<td><?php echo display_site($site);?></td>
+<td><?php echo $notes;?></td>
+<td><?php echo display_status($status);?></td>
+<td align="center"><?php echo display_employee($created_by);?></td>
+<td align="center"> 
+    <?php if($pm_approval==0){ echo "<img src='assets/images/red.png' style='height:17px;width:17px;'>"; }else{ echo "<img src='assets/images/green.png' style='height:17px;width:17px;'>"; } ?> 
+   
+</td> 
+
+<td align="center"> 
+    <?php if($tender_approval==0){ echo "<img src='assets/images/red.png' style='height:17px;width:17px;'>"; }else{ echo "<img src='assets/images/green.png' style='height:17px;width:17px;'>"; } ?> 
+
+</td> 
+<td align="center"> 
+    <?php if($purchase_approval==0){ echo "<img src='assets/images/red.png' style='height:17px;width:17px;'>"; }else{ echo "<img src='assets/images/green.png' style='height:17px;width:17px;'>"; } ?> 
+
+</td> 
+<td align="center"> 
+    <?php if($md_approval==0){ echo "<img src='assets/images/red.png' style='height:17px;width:17px;'>"; }else{ echo "<img src='assets/images/green.png' style='height:17px;width:17px;'>"; } ?>
+</td>
+<th align="center"><a class="btn btn-danger btn-xs" href="add_purchase.php?p_id=<?php echo $id;?>">View Items</a></th>
+</tr>
+<?php  } ?>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+            
+                                            </div>
+                                            <!-- /tile body -->
+            
+                                        </section>
+                                        <!-- /tile -->
+                                        
+                                        
+                                         <section class="tile">
+            
+                                            <!-- tile header -->
+                                            <div class="tile-header dvd dvd-btm">
+                                                <h1 class="custom-font"><strong>Purchase Order Pending </strong></h1>
+                                             
+                                            </div>
+                                            <!-- /tile header -->
+            
+                                            <!-- tile body -->
+                                            <div class="tile-body table-custom">
+            
+                                                <div class="table-responsive">
+                                                    <table class="table table-custom" id="project-progress">
+                                                        <thead>
+                                                        <tr>
+                                                           <th>Sno</th>
+                                                            <th>Date</th> <th>Indent No</th>
+                                                            <th>Site</th>
+                                                            <th>Notes</th>
+                                                            <th >Status</th>
+                                                            <th align="center">Raised By</th>
+                                                            <th align="center">PM/PD Approval</th>
+                                                            <th align="center">Tender Approval</th>
+                                                            <th align="center">Purchase Approval</th>
+                                                            <th align="center">MD Approval</th>
+                                							<th align="center">Options</th>	
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                             <?php  $sno="1";
+                                   
+$querys=mysqli_query($con,"SELECT * FROM purchase where pm_approval=1 ORDER BY id DESC");
+WHILE($rows=mysqli_fetch_array($querys)){
+$id=$rows['id'];
+$dated=$rows['dated']; 
+$site=$rows['site'];
+$purchase_no=$rows['purchase_no']; 
+$notes=$rows['notes']; 
+$status=$rows['status']; 
+$created_by=$rows['created_by'];
+$created_at=$rows['created_at']; 
+$pm_approval=$rows['pm_approval']; 
+$pm_approved_by=$rows['pm_approved_by']; 
+$pm_approved_on=$rows['pm_approved_on']; 
+$tender_approval=$rows['tender_approval']; 
+$tender_approved_by=$rows['tender_approved_by']; 
+$tender_approved_on=$rows['tender_approved_on']; 
+$purchase_approval=$rows['purchase_approval']; 
+$purchase_approved_by=$rows['purchase_approved_by']; 
+$purchase_approved_on=$rows['purchase_approved_on'];
+$md_approval=$rows['md_approval'];
+$md_approved_by=$rows['md_approved_by'];
+$md_approved_on=$rows['md_approved_on'];
+$notes= (strlen($notes) > 10) ? substr($notes,0,10).'...' :$notes;
+
+$sel=mysqli_query($con,"SELECT * FROM purchase_order where p_id='$id'");
+$count=mysqli_num_rows($sel);
+if($count==0)
+{
+?>					
+<tr>
+<td><?php echo $sno;$sno=$sno+1;?></td>
+<td><?php echo display_date($dated);?></td>
+<td><?php echo $purchase_no;?></td>
+<td><?php echo display_site($site);?></td>
+<td><?php echo $notes;?></td>
+<td><?php echo display_status($status);?></td>
+<td align="center"><?php echo display_employee($created_by);?></td>
+<td align="center"> 
+    <?php if($pm_approval==0){ echo "<img src='assets/images/red.png' style='height:17px;width:17px;'>"; }else{ echo "<img src='assets/images/green.png' style='height:17px;width:17px;'>"; } ?> 
+   
+</td> 
+
+<td align="center"> 
+    <?php if($tender_approval==0){ echo "<img src='assets/images/red.png' style='height:17px;width:17px;'>"; }else{ echo "<img src='assets/images/green.png' style='height:17px;width:17px;'>"; } ?> 
+
+</td> 
+<td align="center"> 
+    <?php if($purchase_approval==0){ echo "<img src='assets/images/red.png' style='height:17px;width:17px;'>"; }else{ echo "<img src='assets/images/green.png' style='height:17px;width:17px;'>"; } ?> 
+
+</td> 
+<td align="center"> 
+    <?php if($md_approval==0){ echo "<img src='assets/images/red.png' style='height:17px;width:17px;'>"; }else{ echo "<img src='assets/images/green.png' style='height:17px;width:17px;'>"; } ?>
+</td>
+<th align="center"><a class="btn btn-danger btn-xs" href="add_purchase.php?p_id=<?php echo $id;?>">View Items</a></th>
+</tr>
+<?php }  } ?>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+            
+                                            </div>
+                                            <!-- /tile body -->
+            
+                                        </section>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        <section class="tile">
+            
+                                            <!-- tile header -->
+                                            <div class="tile-header dvd dvd-btm">
+                                                <h1 class="custom-font"><strong>Material Inward Status(PO Vs Inward)</strong>
+                                                
+                                                <a class="btn btn-success" href="po_vs_inward.php" target="_blank"><i class="fa fa-arrow-right"></i>View Report</a></h1>
+                                             
+                                            </div>
+                                            <!-- /tile header -->
+            
+                                            <!-- tile body -->
+                                          
+                                            <!-- /tile body -->
+            
+                                        </section>
+                                        
+                                         <section class="tile">
+            
+                                            <!-- tile header -->
+                                            <div class="tile-header dvd dvd-btm">
+                                                <h1 class="custom-font"><strong>Stock Summary(Tendered & Non Tendered)</strong>
+                                                
+                                                <a class="btn btn-success" href="site_stock_report.php" target="_blank"><i class="fa fa-arrow-right"></i>View Report</a></h1>
+                                             
+                                            </div>
+                                            <!-- /tile header -->
+            
+                                            <!-- tile body -->
+                                          
+                                            <!-- /tile body -->
+            
+                                        </section>
+                                    </div>
+                                    <!-- /col -->
+                                  
+                                </div>
